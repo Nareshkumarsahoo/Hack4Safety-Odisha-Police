@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Meeting - Police Department</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="meeting-container">
+        <header class="meeting-header">
+            <div class="header-info">
+                <h1>Secure Video Meeting</h1>
+                <div class="meeting-info">
+                    <span id="meetingRoom">Loading...</span>
+                    <span id="meetingUserCount">0 participants</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="toggleVideo" class="btn btn-control">📹 Video</button>
+                <button id="toggleAudio" class="btn btn-control">🎤 Audio</button>
+                <button id="leaveMeetingBtn" class="btn btn-leave">Leave Meeting</button>
+            </div>
+        </header>
+
+        <div class="meeting-content">
+            <div class="video-container" id="videoContainer">
+                <div class="local-video">
+                    <video id="localVideo" autoplay muted></video>
+                    <div class="video-label">You</div>
+                </div>
+                <div id="remoteVideos" class="remote-videos">
+                    <!-- Remote videos will appear here -->
+                </div>
+            </div>
+
+            <div class="meeting-sidebar">
+                <div class="chat-section">
+                    <h3>Meeting Chat</h3>
+                    <div class="meeting-messages" id="meetingMessages">
+                        <div class="system-message">
+                            <p>Meeting chat started. All messages are secure.</p>
+                        </div>
+                    </div>
+                    <div class="meeting-input">
+                        <input type="text" id="meetingMessageInput" placeholder="Message participants...">
+                        <button id="sendMeetingMessageBtn" class="btn btn-send">Send</button>
+                    </div>
+                </div>
+                
+                <div class="participants-section">
+                    <h3>Participants</h3>
+                    <div id="participantsList" class="participants-list">
+                        <!-- Participants will be listed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/meeting.js"></script>
+    <script>
+        // Add event listeners for meeting page
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('toggleVideo').addEventListener('click', toggleVideo);
+            document.getElementById('toggleAudio').addEventListener('click', toggleAudio);
+            document.getElementById('leaveMeetingBtn').addEventListener('click', leaveMeeting);
+            document.getElementById('sendMeetingMessageBtn').addEventListener('click', sendMeetingMessage);
+        });
+    </script>
+</body>
+</html>

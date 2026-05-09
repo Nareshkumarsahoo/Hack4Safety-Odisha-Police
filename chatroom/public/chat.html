@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Chat Room - Police Department</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="header-info">
+                <h1>Secure Chat Room</h1>
+                <div class="room-info">
+                    <span id="currentRoom">Loading...</span>
+                    <span id="userCount">0 users</span>
+                </div>
+            </div>
+            <button onclick="leaveRoom()" class="btn btn-leave">Leave Room</button>
+        </header>
+
+        <div class="chat-content">
+            <div class="messages-container" id="messagesContainer">
+                <div class="system-message">
+                    <p>Secure connection established. All communications are encrypted and logged.</p>
+                </div>
+            </div>
+
+            <div class="users-sidebar">
+                <h3>Online Officers</h3>
+                <div id="usersList" class="users-list">
+                    <!-- Users will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="typing-indicator" id="typingIndicator"></div>
+            <div class="input-group">
+                <input type="text" id="messageInput" placeholder="Type your message..." maxlength="1000">
+                <button onclick="sendMessage()" class="btn btn-send">Send</button>
+            </div>
+            <div class="chat-controls">
+                <button onclick="clearChat()" class="btn btn-clear">Clear Chat</button>
+                <button onclick="exportChat()" class="btn btn-export">Export Log</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

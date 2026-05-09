@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Department - Secure Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBDOC45NiAwIDAgOC45NiAwIDIwQzAgMzEuMDQgOC45NiA0MCAyMCA0MEMzMS4wNCA0MCA0MCAzMS4wNCA0MCAyMEM0MCA4Ljk2IDMxLjA0IDAgMjAgMFpNMTggMzRMMTggMjJIMTJMMTggMTBWMzRaTTI4IDM0TDI4IDEwTDIyIDIySDI4VjM0WiIgZmlsbD0iIzAwNjZGRiIvPgo8L3N2Zz4K" alt="Police Badge" class="badge">
+            <h1>Police Department Secure Portal</h1>
+            <p class="subtitle">Confidential Communications System</p>
+        </header>
+
+        <main class="main-content">
+            <div class="security-notice">
+                <h2>⚠️ SECURITY NOTICE</h2>
+                <p>This system is for authorized law enforcement personnel only. All activities are logged and monitored.</p>
+            </div>
+
+            <div class="room-access">
+                <h3>Room Access</h3>
+                <form id="roomAccessForm" class="access-form">
+                    <div class="form-group">
+                        <label for="roomId">Room ID:</label>
+                        <select id="roomId" required>
+                            <option value="">Select Room</option>
+                            <option value="investigation-room-1">Investigation Room 1</option>
+                            <option value="tactical-briefing">Tactical Briefing</option>
+                            <option value="chief-meeting">Chief Meeting Room</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userName">Your Name:</label>
+                        <input type="text" id="userName" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Room Password:</label>
+                        <input type="password" id="password" placeholder="Enter room password" required>
+                    </div>
+
+                    <div class="access-buttons">
+                        <button type="button" id="joinChatBtn" class="btn btn-chat">
+                            Join Chat Room
+                        </button>
+                        <button type="button" class="btn btn-meeting">
+                            <a href="http://localhost:9000/" style="text-decoration: none; color: white;">Join Video Meeting</a>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="test-credentials">
+                <h4>Test Credentials:</h4>
+                <ul>
+                    <li><strong>Investigation Room 1:</strong> police123</li>
+                    <li><strong>Tactical Briefing:</strong> secure456</li>
+                    <li><strong>Chief Meeting Room:</strong> admin789</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Police Department. All rights reserved. Unauthorized access prohibited.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing event listeners...');
+            
+            // Get references to elements
+            const joinChatBtn = document.getElementById('joinChatBtn');
+            const joinMeetingBtn = document.getElementById('joinMeetingBtn');
+            const passwordInput = document.getElementById('password');
+            const userNameInput = document.getElementById('userName');
+            const roomIdSelect = document.getElementById('roomId');
+            const roomAccessForm = document.getElementById('roomAccessForm');
+
+            // Check if elements exist before adding event listeners
+            if (joinChatBtn) {
+                joinChatBtn.addEventListener('click', function() {
+                    console.log('Join Chat button clicked');
+                    joinRoom('chat');
+                });
+            } else {
+                console.error('Join Chat button not found');
+            }
+
+            if (joinMeetingBtn) {
+                joinMeetingBtn.addEventListener('click', function() {
+                    console.log('Join Meeting button clicked');
+                    // For video meeting, redirect directly since it's on different server
+                    window.location.href = 'http://localhost:9000/';
+                });
+            } else {
+                console.error('Join Meeting button not found');
+            }
+
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        joinRoom('chat');
+                    }
+                });
+            }
+
+            if (userNameInput) {
+                userNameInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        document.getElementById('password').focus();
+                    }
+                });
+            }
+
+            if (roomIdSelect) {
+                roomIdSelect.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        document.getElementById('userName').focus();
+                    }
+                });
+
+                // Auto-focus next field when room is selected
+                roomIdSelect.addEventListener('change', function() {
+                    if (this.value) {
+                        userNameInput.focus();
+                    }
+                });
+            }
+
+            if (roomAccessForm) {
+                roomAccessForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    joinRoom('chat');
+                });
+            }
+
+            // Auto-focus first field
+            if (roomIdSelect) {
+                roomIdSelect.focus();
+            }
+        });
+
+        async function joinRoom(type) {
+            console.log('Attempting to join room:', type);
+            
+            const roomId = document.getElementById('roomId');
+            const userName = document.getElementById('userName');
+            const password = document.getElementById('password');
+            const joinChatBtn = document.getElementById('joinChatBtn');
+            const joinMeetingBtn = document.getElementById('joinMeetingBtn');
+
+            // Validate elements exist
+            if (!roomId || !userName || !password || !joinChatBtn) {
+                alert('System error: Form elements not found');
+                return;
+            }
+
+            const roomIdValue = roomId.value;
+            const userNameValue = userName.value.trim();
+            const passwordValue = password.value;
+
+            if (!roomIdValue || !userNameValue || !passwordValue) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            // Show loading state - only for chat button
+            const originalChatText = joinChatBtn.textContent;
+            joinChatBtn.textContent = 'Connecting...';
+            joinChatBtn.disabled = true;
+
+            // Disable meeting button too if it exists
+            if (joinMeetingBtn) {
+                joinMeetingBtn.disabled = true;
+            }
+
+            try {
+                console.log('Sending verification request...');
+                const response = await fetch('/api/verify-room', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        roomId: roomIdValue, 
+                        password: passwordValue, 
+                        userName: userNameValue 
+                    })
+                });
+
+                console.log('Response received:', response.status);
+                const data = await response.json();
+                console.log('Verification result:', data);
+
+                if (data.success) {
+                    // Store session data
+                    localStorage.setItem('sessionId', data.sessionId);
+                    localStorage.setItem('roomId', data.roomId || roomIdValue);
+                    localStorage.setItem('userName', data.userName || userNameValue);
+                    
+                    console.log('Login successful, redirecting to chat...');
+                    
+                    // Redirect to chat
+                    window.location.href = '/chat';
+                } else {
+                    alert('Access Denied: ' + (data.message || 'Invalid credentials'));
+                    // Reset buttons
+                    joinChatBtn.textContent = originalChatText;
+                    joinChatBtn.disabled = false;
+                    if (joinMeetingBtn) {
+                        joinMeetingBtn.disabled = false;
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error connecting to server. Please try again.');
+                // Reset buttons
+                joinChatBtn.textContent = originalChatText;
+                joinChatBtn.disabled = false;
+                if (joinMeetingBtn) {
+                    joinMeetingBtn.disabled = false;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
